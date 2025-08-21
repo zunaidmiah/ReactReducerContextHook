@@ -1,33 +1,13 @@
 import React, { useState, useEffect } from 'react';
-
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { ToastContainer, toast } from 'react-toastify';
-// import './style.css';
 
 import UsersList from './components/UsersList';
 import UserRegister from './components/UserRegister';
 import Search from './components/Search';
-import Reducer from './components/Reducer';
 
 function App() {
-//   const usersInfo = [
-//     {
-//       id : 1,
-//       name : 'Zunaid Miah',
-//       phone : '01712345678',
-//       email : 'zuanid@gmail.com',
-//       about : 'I am a software engineer, having experience in web development and mobile app development.',
-//     },
-//     {
-//       id : 2,
-//       name : 'John Doe',
-//       phone : '01234567890',
-//       email : 'jonh@gmail.com',
-//       about : 'I am a Web Developer, having experience in web development and mobile app development.',
-//     }
-
-//   ]
 
   const [users, setUsers] = useState([]);
   const [filteredUsers, setFilteredUsers] = useState(users);
@@ -111,14 +91,6 @@ function App() {
         </div>
         <UsersList users={filteredUsers} onDeleteUser={handleDeleteUser} />
       </div>
-
-
-      {/* Reducer Hook */}
-      <hr />
-      <div style={{textAlign: 'left' , padding: '20px' }}>
-        <Reducer />
-      </div>
-      {/* End Reducer Hook */}
     </div>
   );
 }
