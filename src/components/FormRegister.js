@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import {useState} from "react";
 import '../FormRegister.css'; // Assuming you have a CSS file for styling
 
 

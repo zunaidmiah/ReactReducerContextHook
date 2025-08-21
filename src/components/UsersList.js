@@ -1,15 +1,16 @@
-import React from "react";
-
 import UserInfo from "./UserInfo";
+import { useUsersContext } from "../Hooks/useUsersContext";
 
-function UsersList(props) {
+function UsersList() {
+
+    const { value } = useUsersContext();
 
     return (
         <div className="users-list">
             <div className="users">
-                {props.users.map((user) => (
+                {value.users.map((user) => (
                     <div className="user" key={user.id}>
-                        <UserInfo user={user} onDeleteUser={props.onDeleteUser} />
+                        <UserInfo user={user} />
                     </div>
                 ))}
             </div>

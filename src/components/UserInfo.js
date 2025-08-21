@@ -1,20 +1,22 @@
-import  React, { useState } from 'react';
+import  { useState } from 'react';
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import { FaRegTrashAlt } from "react-icons/fa";
+import { useUsersContext } from '../Hooks/useUsersContext';
 
 
 function UserInfo(props) {
     const [ show, setShow ] = useState(true);
     const { id, name, phone, email, about } = props.user;
+    const { value, toast } = useUsersContext()
 
     const handleShowHide = ()=> {
         setShow(!show);
     }
 
     const handleDelete = (id) => {
-        props.onDeleteUser(id);
-        // alert(`User with ID ${id} deleted`);
+        value.deleteUser(id);
+        toast(`User with ID ${id} deleted successfully`);
     }
 
     return (
@@ -35,7 +37,6 @@ function UserInfo(props) {
                 }
                 <Button variant="primary" onClick={handleShowHide}>{show ? 'Hide' : 'Show'}</Button>
             </Card.Body>
-            {/* <Card.Footer className="text-muted">2 days ago</Card.Footer> */}
         </Card>
     );
 }

@@ -1,19 +1,21 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import InputGroup from 'react-bootstrap/InputGroup';
 import Form from 'react-bootstrap/Form';
 import { IoMdSearch } from "react-icons/io";
+import { useUsersContext } from "../Hooks/useUsersContext";
 
 
-function Search(props){
+function Search(){
 
     const [searchTerm, setSearchTerm] = useState('');
+    const { value } = useUsersContext();
 
     const handleSearch = (event) => {
         setSearchTerm(event.target.value);
     }
 
     useEffect(() => {
-        props.onHandleSearch(searchTerm);
+        value.searchUser(searchTerm);
     }, [searchTerm])
 
     return (
